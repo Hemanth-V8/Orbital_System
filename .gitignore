@@ -1,0 +1,14 @@
+# AI / local context
+.local_ai/
+
+# macOS junk
+.DS_Store
+
+# VS Code settings
+.vscode/
+
+# Build outputs
+build/
+output/
+*.o
+*.out
