@@ -9,7 +9,9 @@ SubsystemData_t g_temperatureSubsystem =
     .warningThreshold = SYSTEM_TEMPERATURE_WARNING_C,
     .criticalThreshold = SYSTEM_TEMPERATURE_CRITICAL_C,
     .currentState = SUBSYSTEM_STATE_NORMAL,
-    .lastUpdateTick = 0
+    .lastUpdateTick = 0,
+    .emergencyActive = pdFALSE,
+    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS
 };
 
 SubsystemData_t g_batterySubsystem =
@@ -19,7 +21,9 @@ SubsystemData_t g_batterySubsystem =
     .warningThreshold = SYSTEM_BATTERY_WARNING_PERCENT,
     .criticalThreshold = SYSTEM_BATTERY_CRITICAL_PERCENT,
     .currentState = SUBSYSTEM_STATE_NORMAL,
-    .lastUpdateTick = 0
+    .lastUpdateTick = 0,
+    .emergencyActive = pdFALSE,
+    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS
 };
 
 SubsystemData_t g_communicationSubsystem =
@@ -29,7 +33,9 @@ SubsystemData_t g_communicationSubsystem =
     .warningThreshold = SYSTEM_COMMUNICATION_WARNING,
     .criticalThreshold = SYSTEM_COMMUNICATION_CRITICAL,
     .currentState = SUBSYSTEM_STATE_NORMAL,
-    .lastUpdateTick = 0
+    .lastUpdateTick = 0,
+    .emergencyActive = pdFALSE,
+    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS
 };
 
 SubsystemData_t g_cpuSubsystem =
@@ -39,7 +45,9 @@ SubsystemData_t g_cpuSubsystem =
     .warningThreshold = SYSTEM_CPU_WARNING_PERCENT,
     .criticalThreshold = SYSTEM_CPU_CRITICAL_PERCENT,
     .currentState = SUBSYSTEM_STATE_NORMAL,
-    .lastUpdateTick = 0
+    .lastUpdateTick = 0,
+    .emergencyActive = pdFALSE,
+    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS
 };
 
 SubsystemData_t g_memorySubsystem =
@@ -49,7 +57,9 @@ SubsystemData_t g_memorySubsystem =
     .warningThreshold = SYSTEM_MEMORY_WARNING_PERCENT,
     .criticalThreshold = SYSTEM_MEMORY_CRITICAL_PERCENT,
     .currentState = SUBSYSTEM_STATE_NORMAL,
-    .lastUpdateTick = 0
+    .lastUpdateTick = 0,
+    .emergencyActive = pdFALSE,
+    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS
 };
 
 SubsystemData_t g_radiationSubsystem =
@@ -59,5 +69,7 @@ SubsystemData_t g_radiationSubsystem =
     .warningThreshold = SYSTEM_RADIATION_WARNING_RAD,
     .criticalThreshold = SYSTEM_RADIATION_CRITICAL_RAD,
     .currentState = SUBSYSTEM_STATE_NORMAL,
-    .lastUpdateTick = 0
+    .lastUpdateTick = 0,
+    .emergencyActive = pdFALSE,
+    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS
 };

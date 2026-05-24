@@ -25,7 +25,9 @@
 #define COMMAND_UART0_ADDRESS           ( 0x40004000UL )
 #define COMMAND_UART0_DATA              ( *( ( volatile uint32_t * ) ( COMMAND_UART0_ADDRESS + 0UL ) ) )
 #define COMMAND_UART0_STATE             ( *( ( volatile uint32_t * ) ( COMMAND_UART0_ADDRESS + 4UL ) ) )
+#define COMMAND_UART0_CTRL              ( *( ( volatile uint32_t * ) ( COMMAND_UART0_ADDRESS + 8UL ) ) )
 #define COMMAND_UART_RX_READY           ( 1UL << 1UL )
+#define COMMAND_UART_RX_ENABLE          ( 1UL << 1UL )
 #endif
 
 typedef struct
@@ -114,13 +116,26 @@ static void CommandHandler_PrintStatus( void )
     {
         const SubsystemData_t *subsystem = g_commandSubsystems[ index ].subsystem;
 
-        printf( "%-14s value=%d state=%s\r\n",
+        printf( "%-14s value=%d state=%s emergency=%s interval=%ums\r\n",
                 subsystem->subsystemName,
                 ( int ) subsystem->currentValue,
-                CommandHandler_GetStateString( subsystem->currentState ) );
+                CommandHandler_GetStateString( subsystem->currentState ),
+                ( subsystem->emergencyActive != pdFALSE ) ? "yes" : "no",
+                ( unsigned int ) subsystem->monitorIntervalMs );
     }
 
     printf( "\r\n" );
+}
+
+static void CommandHandler_StartMultiFailureDemo( void )
+{
+    Logger_SendMessage( LOG_SEVERITY_WARNING, "Multiple failure demo started" );
+
+    g_temperatureSubsystem.currentValue = 90;
+    g_batterySubsystem.currentValue = 10;
+    g_communicationSubsystem.currentValue = SYSTEM_COMMUNICATION_CRITICAL;
+
+    printf( "Multiple failure demo injected\r\n" );
 }
 
 static void CommandHandler_RecoverSubsystem( CommandSubsystemEntry_t *entry )
@@ -158,8 +173,10 @@ static void CommandHandler_PrintHelp( void )
     printf( "  memory <value>\r\n" );
     printf( "  radiation <value>\r\n" );
     printf( "  comm <value>\r\n" );
+    printf( "  comm fail|restore\r\n" );
     printf( "  status\r\n" );
     printf( "  recover temp|battery|cpu|memory|radiation|comm|all\r\n" );
+    printf( "  multi\r\n" );
     printf( "  help\r\n\r\n" );
 }
 
@@ -186,6 +203,13 @@ static BaseType_t CommandHandler_ReadChar( char *receivedChar )
 #endif
 }
 
+static void CommandHandler_EnableInput( void )
+{
+#ifndef _WIN32
+    COMMAND_UART0_CTRL |= COMMAND_UART_RX_ENABLE;
+#endif
+}
+
 void CommandHandler_ProcessCommand( const char *command )
 {
     char commandName[ COMMAND_NAME_LENGTH ];
@@ -205,6 +229,21 @@ void CommandHandler_ProcessCommand( const char *command )
 
     if( sscanf( command, " %23s %23s", commandName, argument ) == 2 )
     {
+        if( strcmp( commandName, "comm" ) == 0 )
+        {
+            if( strcmp( argument, "fail" ) == 0 )
+            {
+                CommandHandler_SetSubsystemValue( "comm", SYSTEM_COMMUNICATION_CRITICAL );
+                return;
+            }
+
+            if( strcmp( argument, "restore" ) == 0 )
+            {
+                CommandHandler_SetSubsystemValue( "comm", SYSTEM_COMMUNICATION_HEALTHY );
+                return;
+            }
+        }
+
         if( strcmp( commandName, "recover" ) == 0 )
         {
             if( strcmp( argument, "all" ) == 0 )
@@ -236,6 +275,12 @@ void CommandHandler_ProcessCommand( const char *command )
             return;
         }
 
+        if( strcmp( commandName, "multi" ) == 0 )
+        {
+            CommandHandler_StartMultiFailureDemo();
+            return;
+        }
+
         if( strcmp( commandName, "help" ) == 0 )
         {
             CommandHandler_PrintHelp();
@@ -253,6 +298,7 @@ void CommandHandler_Task( void *pvParameters )
 
     ( void ) pvParameters;
 
+    CommandHandler_EnableInput();
     CommandHandler_PrintHelp();
     printf( "orbital> " );
 

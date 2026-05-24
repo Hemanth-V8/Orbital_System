@@ -7,14 +7,15 @@
 
 #include "command_handler.h"
 #include "emergency_manager.h"
-#include "global_handles.h"
 #include "logger.h"
 #include "monitor.h"
+#include "watchdog.h"
+#include "global_handles.h"
 #include "system_types.h"
 #include "task_priorities.h"
-#include "watchdog.h"
 
 #include "hardware_init.h"
+
 
 #define MAIN_TASK_STACK_WORDS       1000U
 #define MAIN_LOGGER_QUEUE_LENGTH    16U

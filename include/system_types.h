@@ -26,6 +26,8 @@ typedef struct
     int32_t criticalThreshold;
     SubsystemState_t currentState;
     TickType_t lastUpdateTick;
+    BaseType_t emergencyActive;
+    uint32_t monitorIntervalMs;
 } SubsystemData_t;
 
 typedef struct

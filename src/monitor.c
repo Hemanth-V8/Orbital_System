@@ -12,6 +12,7 @@
 #include "system_config.h"
 #include "system_data.h"
 #include "system_types.h"
+#include "task_priorities.h"
 
 static SubsystemState_t Monitor_EvaluateState( const SubsystemData_t *subsystem )
 {
@@ -94,6 +95,36 @@ static void Monitor_LogStateChange( const SubsystemData_t *subsystem, SubsystemS
     Logger_SendMessage( severity, logBuffer );
 }
 
+static void Monitor_ApplySchedulingPolicy( SubsystemData_t *subsystem )
+{
+    UBaseType_t taskPriority = TASK_PRIORITY_MONITOR;
+
+    switch( subsystem->currentState )
+    {
+        case SUBSYSTEM_STATE_NORMAL:
+            subsystem->monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS;
+            taskPriority = TASK_PRIORITY_MONITOR;
+            break;
+
+        case SUBSYSTEM_STATE_WARNING:
+            subsystem->monitorIntervalMs = SYSTEM_MONITOR_WARNING_INTERVAL_MS;
+            taskPriority = TASK_PRIORITY_COMMAND;
+            break;
+
+        case SUBSYSTEM_STATE_CRITICAL:
+            subsystem->monitorIntervalMs = SYSTEM_MONITOR_CRITICAL_INTERVAL_MS;
+            taskPriority = TASK_PRIORITY_COMMAND;
+            break;
+
+        default:
+            subsystem->monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS;
+            taskPriority = TASK_PRIORITY_MONITOR;
+            break;
+    }
+
+    vTaskPrioritySet( NULL, taskPriority );
+}
+
 static void Monitor_CheckSubsystem( SubsystemData_t *subsystem, EventBits_t alertBit )
 {
     SubsystemState_t previousState;
@@ -106,6 +137,7 @@ static void Monitor_CheckSubsystem( SubsystemData_t *subsystem, EventBits_t aler
     previousState = subsystem->currentState;
     subsystem->currentState = Monitor_EvaluateState( subsystem );
     subsystem->lastUpdateTick = xTaskGetTickCount();
+    Monitor_ApplySchedulingPolicy( subsystem );
 
     if( subsystem->currentState != previousState )
     {
@@ -131,7 +163,7 @@ void Temperature_MonitorTask( void *pvParameters )
     for( ;; )
     {
         Monitor_CheckSubsystem( &g_temperatureSubsystem, THERMAL_ALERT_BIT );
-        vTaskDelay( pdMS_TO_TICKS( SYSTEM_MONITOR_INTERVAL_MS ) );
+        vTaskDelay( pdMS_TO_TICKS( g_temperatureSubsystem.monitorIntervalMs ) );
     }
 }
 
@@ -142,7 +174,7 @@ void Battery_MonitorTask( void *pvParameters )
     for( ;; )
     {
         Monitor_CheckSubsystem( &g_batterySubsystem, BATTERY_ALERT_BIT );
-        vTaskDelay( pdMS_TO_TICKS( SYSTEM_MONITOR_INTERVAL_MS ) );
+        vTaskDelay( pdMS_TO_TICKS( g_batterySubsystem.monitorIntervalMs ) );
     }
 }
 
@@ -153,7 +185,7 @@ void Communication_MonitorTask( void *pvParameters )
     for( ;; )
     {
         Monitor_CheckSubsystem( &g_communicationSubsystem, COMMUNICATION_ALERT_BIT );
-        vTaskDelay( pdMS_TO_TICKS( SYSTEM_MONITOR_INTERVAL_MS ) );
+        vTaskDelay( pdMS_TO_TICKS( g_communicationSubsystem.monitorIntervalMs ) );
     }
 }
 
@@ -164,7 +196,7 @@ void CPU_MonitorTask( void *pvParameters )
     for( ;; )
     {
         Monitor_CheckSubsystem( &g_cpuSubsystem, CPU_ALERT_BIT );
-        vTaskDelay( pdMS_TO_TICKS( SYSTEM_MONITOR_INTERVAL_MS ) );
+        vTaskDelay( pdMS_TO_TICKS( g_cpuSubsystem.monitorIntervalMs ) );
     }
 }
 
@@ -175,7 +207,7 @@ void Memory_MonitorTask( void *pvParameters )
     for( ;; )
     {
         Monitor_CheckSubsystem( &g_memorySubsystem, MEMORY_ALERT_BIT );
-        vTaskDelay( pdMS_TO_TICKS( SYSTEM_MONITOR_INTERVAL_MS ) );
+        vTaskDelay( pdMS_TO_TICKS( g_memorySubsystem.monitorIntervalMs ) );
     }
 }
 
@@ -186,6 +218,6 @@ void Radiation_MonitorTask( void *pvParameters )
     for( ;; )
     {
         Monitor_CheckSubsystem( &g_radiationSubsystem, RADIATION_ALERT_BIT );
-        vTaskDelay( pdMS_TO_TICKS( SYSTEM_MONITOR_INTERVAL_MS ) );
+        vTaskDelay( pdMS_TO_TICKS( g_radiationSubsystem.monitorIntervalMs ) );
     }
 }

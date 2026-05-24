@@ -7,6 +7,7 @@
 
 #include "global_handles.h"
 #include "logger.h"
+#include "system_config.h"
 #include "system_types.h"
 
 static const char *Logger_GetSeverityString( LogSeverity_t severity )
@@ -55,6 +56,7 @@ void Logger_SendMessage( LogSeverity_t severity, const char *message )
 void Logger_Task( void *pvParameters )
 {
     LogMessage_t receivedMessage;
+    TickType_t lastHeartbeatTick = 0U;
 
     ( void ) pvParameters;
 
@@ -66,12 +68,21 @@ void Logger_Task( void *pvParameters )
             continue;
         }
 
-        if( xQueueReceive( g_loggerQueueHandle, &receivedMessage, portMAX_DELAY ) == pdTRUE )
+        if( xQueueReceive( g_loggerQueueHandle,
+                           &receivedMessage,
+                           pdMS_TO_TICKS( SYSTEM_LOGGER_HEARTBEAT_MS ) ) == pdTRUE )
         {
             printf( "[%u] [%s] %s\r\n",
                     ( unsigned int ) receivedMessage.timestamp,
                     Logger_GetSeverityString( receivedMessage.severity ),
                     receivedMessage.message );
+        }
+        else if( ( xTaskGetTickCount() - lastHeartbeatTick ) >=
+                 pdMS_TO_TICKS( SYSTEM_LOGGER_HEARTBEAT_MS ) )
+        {
+            lastHeartbeatTick = xTaskGetTickCount();
+            printf( "[%u] [INFO] Orbital system running\r\n",
+                    ( unsigned int ) lastHeartbeatTick );
         }
     }
 }
