@@ -1,0 +1,11 @@
+#ifndef SUBSYSTEM_STATES_H
+#define SUBSYSTEM_STATES_H
+
+typedef enum
+{
+    SUBSYSTEM_STATE_NORMAL = 0,
+    SUBSYSTEM_STATE_WARNING,
+    SUBSYSTEM_STATE_CRITICAL
+} SubsystemState_t;
+
+#endif /* SUBSYSTEM_STATES_H */
