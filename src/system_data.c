@@ -11,7 +11,10 @@ SubsystemData_t g_temperatureSubsystem =
     .currentState = SUBSYSTEM_STATE_NORMAL,
     .lastUpdateTick = 0,
     .emergencyActive = pdFALSE,
-    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS
+    .monitorFrozen = pdFALSE,
+    .watchdogFaultActive = pdFALSE,
+    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS,
+    .watchdogRestartCount = 0U
 };
 
 SubsystemData_t g_batterySubsystem =
@@ -23,7 +26,10 @@ SubsystemData_t g_batterySubsystem =
     .currentState = SUBSYSTEM_STATE_NORMAL,
     .lastUpdateTick = 0,
     .emergencyActive = pdFALSE,
-    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS
+    .monitorFrozen = pdFALSE,
+    .watchdogFaultActive = pdFALSE,
+    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS,
+    .watchdogRestartCount = 0U
 };
 
 SubsystemData_t g_communicationSubsystem =
@@ -35,7 +41,10 @@ SubsystemData_t g_communicationSubsystem =
     .currentState = SUBSYSTEM_STATE_NORMAL,
     .lastUpdateTick = 0,
     .emergencyActive = pdFALSE,
-    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS
+    .monitorFrozen = pdFALSE,
+    .watchdogFaultActive = pdFALSE,
+    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS,
+    .watchdogRestartCount = 0U
 };
 
 SubsystemData_t g_cpuSubsystem =
@@ -47,7 +56,10 @@ SubsystemData_t g_cpuSubsystem =
     .currentState = SUBSYSTEM_STATE_NORMAL,
     .lastUpdateTick = 0,
     .emergencyActive = pdFALSE,
-    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS
+    .monitorFrozen = pdFALSE,
+    .watchdogFaultActive = pdFALSE,
+    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS,
+    .watchdogRestartCount = 0U
 };
 
 SubsystemData_t g_memorySubsystem =
@@ -59,7 +71,10 @@ SubsystemData_t g_memorySubsystem =
     .currentState = SUBSYSTEM_STATE_NORMAL,
     .lastUpdateTick = 0,
     .emergencyActive = pdFALSE,
-    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS
+    .monitorFrozen = pdFALSE,
+    .watchdogFaultActive = pdFALSE,
+    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS,
+    .watchdogRestartCount = 0U
 };
 
 SubsystemData_t g_radiationSubsystem =
@@ -71,5 +86,8 @@ SubsystemData_t g_radiationSubsystem =
     .currentState = SUBSYSTEM_STATE_NORMAL,
     .lastUpdateTick = 0,
     .emergencyActive = pdFALSE,
-    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS
+    .monitorFrozen = pdFALSE,
+    .watchdogFaultActive = pdFALSE,
+    .monitorIntervalMs = SYSTEM_MONITOR_NORMAL_INTERVAL_MS,
+    .watchdogRestartCount = 0U
 };

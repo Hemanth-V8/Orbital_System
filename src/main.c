@@ -13,6 +13,7 @@
 #include "global_handles.h"
 #include "system_types.h"
 #include "task_priorities.h"
+#include "terminal_ui.h"
 
 #include "hardware_init.h"
 
@@ -151,7 +152,22 @@ static BaseType_t Main_CreateSystemTasks( void )
 int main( void )
 {
     HwInit();
-    printf( "Orbital System boot\r\n" );
+    printf( "\033[2J\033[H" );
+    printf( "%s+============================================================+%s\r\n",
+            TERMINAL_BRIGHT_CYAN,
+            TERMINAL_RESET );
+    printf( "%s| ORBITAL SYSTEM SIMULATION                                  |%s\r\n",
+            TERMINAL_BRIGHT_CYAN,
+            TERMINAL_RESET );
+    printf( "%s| FreeRTOS spacecraft monitor and emergency manager          |%s\r\n",
+            TERMINAL_CYAN,
+            TERMINAL_RESET );
+    printf( "%s+============================================================+%s\r\n",
+            TERMINAL_BRIGHT_CYAN,
+            TERMINAL_RESET );
+    printf( "%sBoot sequence nominal%s\r\n",
+            TERMINAL_BRIGHT_CYAN,
+            TERMINAL_RESET );
 
     if( Main_InitializeResources() != pdPASS )
     {
@@ -163,7 +179,9 @@ int main( void )
         return 1;
     }
 
-    printf( "Orbital System starting scheduler\r\n" );
+    printf( "%sStarting scheduler and telemetry tasks%s\r\n",
+            TERMINAL_BRIGHT_CYAN,
+            TERMINAL_RESET );
     vTaskStartScheduler();
 
     printf( "ERROR: Scheduler exited unexpectedly\r\n" );

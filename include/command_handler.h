@@ -5,5 +5,6 @@
 
 void CommandHandler_Task( void *pvParameters );
 void CommandHandler_ProcessCommand( const char *command );
+BaseType_t CommandHandler_IsInputActive( void );
 
 #endif /* COMMAND_HANDLER_H */

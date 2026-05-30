@@ -150,11 +150,41 @@ static void Emergency_LogRecoveryStep( const EmergencyTaskConfig_t *config )
     Logger_SendMessage( LOG_SEVERITY_INFO, logBuffer );
 }
 
+static void Emergency_LogTaskCreated( const EmergencyTaskConfig_t *config )
+{
+    char logBuffer[ LOG_MESSAGE_LENGTH ];
+
+    ( void ) snprintf( logBuffer,
+                       sizeof( logBuffer ),
+                       "%s: %s=%d, critical=%d, target=%d",
+                       config->startMessage,
+                       config->subsystem->subsystemName,
+                       ( int ) config->subsystem->currentValue,
+                       ( int ) config->subsystem->criticalThreshold,
+                       ( int ) config->safeTarget );
+
+    Logger_SendMessage( LOG_SEVERITY_CRITICAL, logBuffer );
+}
+
+static void Emergency_LogTaskCompleted( const EmergencyTaskConfig_t *config )
+{
+    char logBuffer[ LOG_MESSAGE_LENGTH ];
+
+    ( void ) snprintf( logBuffer,
+                       sizeof( logBuffer ),
+                       "%s: %s=%d",
+                       config->recoveryMessage,
+                       config->subsystem->subsystemName,
+                       ( int ) config->subsystem->currentValue );
+
+    Logger_SendMessage( LOG_SEVERITY_RECOVERY, logBuffer );
+}
+
 static void Emergency_ResponseTask( void *pvParameters )
 {
     EmergencyTaskConfig_t *config = ( EmergencyTaskConfig_t * ) pvParameters;
 
-    Logger_SendMessage( LOG_SEVERITY_CRITICAL, config->startMessage );
+    Emergency_LogTaskCreated( config );
 
     while( Emergency_IsRecovered( config ) == pdFALSE )
     {
@@ -170,7 +200,7 @@ static void Emergency_ResponseTask( void *pvParameters )
 
     config->subsystem->emergencyActive = pdFALSE;
     *( config->taskHandle ) = NULL;
-    Logger_SendMessage( LOG_SEVERITY_RECOVERY, config->recoveryMessage );
+    Emergency_LogTaskCompleted( config );
 
     vTaskDelete( NULL );
 }

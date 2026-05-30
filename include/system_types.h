@@ -27,7 +27,10 @@ typedef struct
     SubsystemState_t currentState;
     TickType_t lastUpdateTick;
     BaseType_t emergencyActive;
+    BaseType_t monitorFrozen;
+    BaseType_t watchdogFaultActive;
     uint32_t monitorIntervalMs;
+    uint32_t watchdogRestartCount;
 } SubsystemData_t;
 
 typedef struct

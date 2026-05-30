@@ -134,6 +134,11 @@ static void Monitor_CheckSubsystem( SubsystemData_t *subsystem, EventBits_t aler
         return;
     }
 
+    if( subsystem->monitorFrozen != pdFALSE )
+    {
+        return;
+    }
+
     previousState = subsystem->currentState;
     subsystem->currentState = Monitor_EvaluateState( subsystem );
     subsystem->lastUpdateTick = xTaskGetTickCount();
