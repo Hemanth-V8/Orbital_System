@@ -1,0 +1,9 @@
+{
+  "name": "orbital-system-gui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mission control dashboard for the Orbital System FreeRTOS simulation.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

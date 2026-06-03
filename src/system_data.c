@@ -20,7 +20,7 @@ SubsystemData_t g_temperatureSubsystem =
 SubsystemData_t g_batterySubsystem =
 {
     .subsystemName = "Battery",
-    .currentValue = 80,
+    .currentValue = 61,
     .warningThreshold = SYSTEM_BATTERY_WARNING_PERCENT,
     .criticalThreshold = SYSTEM_BATTERY_CRITICAL_PERCENT,
     .currentState = SUBSYSTEM_STATE_NORMAL,
@@ -50,7 +50,7 @@ SubsystemData_t g_communicationSubsystem =
 SubsystemData_t g_cpuSubsystem =
 {
     .subsystemName = "CPU",
-    .currentValue = 35,
+    .currentValue = 37,
     .warningThreshold = SYSTEM_CPU_WARNING_PERCENT,
     .criticalThreshold = SYSTEM_CPU_CRITICAL_PERCENT,
     .currentState = SUBSYSTEM_STATE_NORMAL,
@@ -65,7 +65,7 @@ SubsystemData_t g_cpuSubsystem =
 SubsystemData_t g_memorySubsystem =
 {
     .subsystemName = "Memory",
-    .currentValue = 40,
+    .currentValue = 42,
     .warningThreshold = SYSTEM_MEMORY_WARNING_PERCENT,
     .criticalThreshold = SYSTEM_MEMORY_CRITICAL_PERCENT,
     .currentState = SUBSYSTEM_STATE_NORMAL,
@@ -80,7 +80,7 @@ SubsystemData_t g_memorySubsystem =
 SubsystemData_t g_radiationSubsystem =
 {
     .subsystemName = "Radiation",
-    .currentValue = 15,
+    .currentValue = 17,
     .warningThreshold = SYSTEM_RADIATION_WARNING_RAD,
     .criticalThreshold = SYSTEM_RADIATION_CRITICAL_RAD,
     .currentState = SUBSYSTEM_STATE_NORMAL,

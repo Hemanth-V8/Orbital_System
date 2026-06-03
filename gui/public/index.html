@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orbital System Mission Control</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">FreeRTOS / QEMU Simulation</p>
+          <h1>Orbital System Mission Control</h1>
+        </div>
+        <div class="topbar-metrics">
+          <div class="metric">
+            <span>Link</span>
+            <strong id="connectionState">Disconnected</strong>
+          </div>
+          <div class="metric">
+            <span>Simulation</span>
+            <strong id="simulationState">Stopped</strong>
+          </div>
+          <div class="metric">
+            <span>Mission Time</span>
+            <strong id="missionTime">t=000.000s</strong>
+          </div>
+          <button id="startButton" class="primary-button">Start QEMU</button>
+          <button id="stopButton" class="ghost-button">Stop</button>
+        </div>
+      </header>
+
+      <section class="overview-strip">
+        <div class="summary-cell">
+          <span>Overall State</span>
+          <strong id="overallState" class="state-normal">NORMAL</strong>
+        </div>
+        <div class="summary-cell">
+          <span>Active Emergencies</span>
+          <strong id="activeEmergencies">0</strong>
+        </div>
+        <div class="summary-cell">
+          <span>Warnings</span>
+          <strong id="warningCount">0</strong>
+        </div>
+        <div class="summary-cell">
+          <span>Watchdog Restarts</span>
+          <strong id="watchdogRestarts">0</strong>
+        </div>
+      </section>
+
+      <section class="main-grid">
+        <section class="panel telemetry-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Live Subsystems</p>
+              <h2>Telemetry Matrix</h2>
+            </div>
+            <button class="ghost-button compact" data-command="dashboard">Refresh CLI Dashboard</button>
+          </div>
+          <div id="subsystemGrid" class="subsystem-grid"></div>
+        </section>
+
+        <section class="panel command-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Fault Injection</p>
+              <h2>Dynamic Controls</h2>
+            </div>
+          </div>
+          <div id="controlGrid" class="control-grid"></div>
+          <div class="scenario-grid">
+            <button data-command="multi">Multi Failure</button>
+            <button data-command="comm fail">Comms Fail</button>
+            <button data-command="freeze temp">Freeze Temp Monitor</button>
+            <button data-command="watchdog">Watchdog Status</button>
+            <button data-command="logs">Mission Logs</button>
+            <button data-command="logstats">Log Stats</button>
+            <button data-command="recover all">Recover All</button>
+          </div>
+          <form id="manualCommandForm" class="manual-command">
+            <input id="manualCommandInput" type="text" placeholder="Send manual command, e.g. radiation 120" autocomplete="off" />
+            <button type="submit">Send</button>
+          </form>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Trend</p>
+              <h2>Subsystem History</h2>
+            </div>
+          </div>
+          <canvas id="historyCanvas" width="900" height="320"></canvas>
+          <div class="legend">
+            <span class="legend-temp">Temperature</span>
+            <span class="legend-battery">Battery</span>
+            <span class="legend-cpu">CPU</span>
+            <span class="legend-radiation">Radiation</span>
+          </div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Mission Events</p>
+              <h2>Event Timeline</h2>
+            </div>
+            <button class="ghost-button compact" id="clearEventsButton">Clear View</button>
+          </div>
+          <div id="eventList" class="event-list"></div>
+        </section>
+      </section>
+
+      <section class="panel terminal-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Serial Stream</p>
+            <h2>QEMU Console Output</h2>
+          </div>
+          <button class="ghost-button compact" id="clearTerminalButton">Clear Terminal</button>
+        </div>
+        <pre id="terminalOutput"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
